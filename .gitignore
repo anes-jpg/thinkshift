@@ -1,0 +1,40 @@
+# Build output
+bin/
+obj/
+out/
+Debug/
+Release/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+**/packages/repositories.config
+
+# User-specific files
+appsettings.json
+*.DotSettings.user
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Misc
+*.log
+*.tmp
+*.bak
+
+# .NET install artifacts
+C*Users*/
+*Usersanesx*/

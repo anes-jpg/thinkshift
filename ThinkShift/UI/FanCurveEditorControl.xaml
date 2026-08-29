@@ -1,0 +1,109 @@
+<UserControl x:Class="ThinkShift.UI.FanCurveEditorControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Padding="0">
+
+    <UserControl.Resources>
+        <!-- Axis label style -->
+        <Style x:Key="AxisLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="{StaticResource MatteBlackSecondaryBrush}"
+            BorderBrush="{StaticResource DividerBrush}"
+            BorderThickness="1" CornerRadius="8" Padding="12">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Grid Grid.Row="0" Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" FontSize="13" FontWeight="SemiBold"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           Text="Fan Curve Editor" VerticalAlignment="Center" />
+
+                <Button Grid.Column="1" Margin="0,0,6,0" Padding="8,4"
+                        FontSize="11" Content="Silent"
+                        Style="{StaticResource ThinkShiftButton}"
+                        Click="OnPresetSilent" />
+
+                <Button Grid.Column="2" Margin="0,0,6,0" Padding="8,4"
+                        FontSize="11" Content="Balanced"
+                        Style="{StaticResource ThinkShiftButton}"
+                        Click="OnPresetBalanced" />
+
+                <Button Grid.Column="3" Margin="0,0,0,0" Padding="8,4"
+                        FontSize="11" Content="Aggressive"
+                        Style="{StaticResource ThinkShiftButton}"
+                        Click="OnPresetAggressive" />
+            </Grid>
+
+            <!-- Canvas with curve + axes -->
+            <Grid Grid.Row="1" Margin="30,0,10,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Y-axis labels -->
+                <Grid Grid.Column="0" Grid.Row="0" Width="30" Margin="0,0,6,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Style="{StaticResource AxisLabel}" Text="100%" VerticalAlignment="Top" />
+                    <TextBlock Grid.Row="1" Style="{StaticResource AxisLabel}" Text="75%" VerticalAlignment="Top" />
+                    <TextBlock Grid.Row="2" Style="{StaticResource AxisLabel}" Text="50%" VerticalAlignment="Top" />
+                    <TextBlock Grid.Row="3" Style="{StaticResource AxisLabel}" Text="25%" VerticalAlignment="Top" />
+                    <TextBlock Grid.Row="4" Style="{StaticResource AxisLabel}" Text="0%" VerticalAlignment="Bottom" />
+                </Grid>
+
+                <!-- Drawing canvas -->
+                <Canvas x:Name="CurveCanvas" Grid.Column="1" Grid.Row="0"
+                        Background="Transparent"
+                        ClipToBounds="True"
+                        SizeChanged="OnCanvasSizeChanged"
+                        MouseLeftButtonDown="OnCanvasMouseDown"
+                        MouseMove="OnCanvasMouseMove"
+                        MouseLeftButtonUp="OnCanvasMouseUp"
+                        MouseRightButtonDown="OnCanvasRightClick"
+                        Cursor="Cross" />
+
+                <!-- X-axis labels -->
+                <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal"
+                            HorizontalAlignment="Stretch" Margin="0,4,0,0">
+                    <TextBlock Style="{StaticResource AxisLabel}" Text="30°C" HorizontalAlignment="Left" />
+                    <TextBlock Style="{StaticResource AxisLabel}" Text="50°C" Margin="40,0,0,0" />
+                    <TextBlock Style="{StaticResource AxisLabel}" Text="70°C" Margin="40,0,0,0" />
+                    <TextBlock Style="{StaticResource AxisLabel}" Text="90°C" Margin="40,0,0,0" />
+                    <TextBlock Style="{StaticResource AxisLabel}" Text="110°C" Margin="40,0,0,0" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Footer info -->
+            <TextBlock Grid.Row="2" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}"
+                       Margin="0,6,0,0"
+                       Text="Left-click to add point · Drag to move · Right-click to remove · Min 2 points required" />
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,45 @@
+<UserControl x:Class="ThinkShift.UI.TelemetryChartControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             Padding="0">
+
+    <UserControl.Resources>
+        <Style x:Key="ChartTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="{StaticResource MatteBlackSecondaryBrush}"
+            BorderBrush="{StaticResource DividerBrush}"
+            BorderThickness="1" CornerRadius="8" Padding="12">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="180" />
+                <RowDefinition Height="8" />
+                <RowDefinition Height="180" />
+            </Grid.RowDefinitions>
+
+            <!-- CPU Temperature Chart -->
+            <TextBlock Grid.Row="0" Style="{StaticResource ChartTitle}" Text="CPU Temperature (°C)" />
+            <lvc:CartesianChart Grid.Row="1"
+                                Series="{Binding CpuTempSeries}"
+                                XAxes="{Binding CpuTempXAxes}"
+                                YAxes="{Binding CpuTempYAxes}"
+                                TooltipPosition="Top" />
+
+            <!-- GPU Power Chart -->
+            <TextBlock Grid.Row="2" Style="{StaticResource ChartTitle}" Text="GPU Power Draw (W)" />
+            <lvc:CartesianChart Grid.Row="3"
+                                Series="{Binding GpuPowerSeries}"
+                                XAxes="{Binding GpuPowerXAxes}"
+                                YAxes="{Binding GpuPowerYAxes}"
+                                TooltipPosition="Top" />
+        </Grid>
+    </Border>
+</UserControl>
